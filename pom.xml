@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.13</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>wo1261931780</groupId>
@@ -20,7 +20,12 @@
 		<!--编码格式-->
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-	</properties>
+	
+		<lombok.version>1.18.48</lombok.version>
+		<jackson-2-bom.version>2.23.1</jackson-2-bom.version>
+		<jackson-bom.version>3.3.1</jackson-bom.version>
+		<netty.version>4.2.22.Final</netty.version>
+		<selenium.version>4.55.0</selenium.version></properties>
 	<dependencies>
 		<!--=============================================================================================-->
 		<!--下面两个配置基本地启动，后面的按需修改-->
@@ -103,6 +108,26 @@
 						<endWithNewline/>
 					</java>
 				</configuration>
+			</plugin>
+					<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<version>3.7.0</version>
+				<executions>
+					<execution>
+						<id>check-dependency-convergence</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<dependencyConvergence />
+								<requireUpperBoundDeps />
+							</rules>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
