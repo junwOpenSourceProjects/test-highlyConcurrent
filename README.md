@@ -4,7 +4,7 @@ Spring Boot 高并发演示项目
 
 ## 项目简介
 
-本项目演示 Spring Boot 3 中的高并发处理能力，使用 WebFlux 响应式编程和 Netty 作为嵌入式服务器来提升并发性能。
+本项目演示 Spring Boot 4.2.1 中的高并发处理能力，使用 WebFlux 响应式编程和 Netty 作为嵌入式服务器来提升并发性能。
 
 ## 系统架构图
 
