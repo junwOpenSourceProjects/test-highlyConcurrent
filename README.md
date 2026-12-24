@@ -128,6 +128,16 @@ public Flux<Response> stream() {
 | 吞吐量 | 中 | 高 |
 | 背压支持 | 无 | 有 |
 
+## 接口（WebFlux）
+
+| 接口 | 说明 |
+| --- | --- |
+| `GET /api/hello?name=world` | 立即返回 Hello + 时间戳，作为并发压测基准 |
+| `GET /api/delay/{ms}` | `Mono.delay` 非阻塞延迟响应（0-5000ms），验证慢请求下的并发承载 |
+| `GET /api/stream?count=5` | SSE 流式返回 1..count（10ms 间隔） |
+
+启动：`mvn spring-boot:run`（默认 Netty 端口 8080），例如 `curl 'http://localhost:8080/api/hello?name=junw'`；压测可用 `wrk`/`hey`/`ab` 访问 `/api/hello` 或 `/api/delay/100`。
+
 ## License
 
 MIT
